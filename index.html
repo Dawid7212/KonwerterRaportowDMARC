@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KonwerterDMARC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="halloween" class="bg-primary-muted min-h-screen flex flex-col">
+    <header class="navbar bg-base-100 shadow-sm">
+        
+         <div class="flex-1">
+            <h3 class="px-4 text-xl sm:text-2xl sm:px-16 font-semibold text-orange-400 hover:text-yellow-300">Konwerter raportów DMARC</h3>
+        </div>
+            <button id="rozwinMenu" class=" md:hidden btn btn-ghost rounded text-orange-400  hover:text-yellow-300 transition px-2">
+                ☰
+            </button>
+
+            <ul id = "menuNawigacji"  class="hidden flex-col-reverse   md:flex md:flex-row md:my-0 md:px-1">
+
+                <li id="przyciskRejestracja" class="tooltip tooltip-left" data-tip="Zarejestrowani użytkownicy mają dostęp do historii generowanych raportów">
+                    <button class="btn btn-ghost rounded text-orange-400  hover:text-yellow-300 transition md:mx-0.5" onclick="oknoRejestracji.showModal()">
+                        Zarejestruj się!
+                    </button>
+                </li>
+                <li id="przyciskLogowanie">
+                    <button type="submit" class="btn btn-ghost rounded text-orange-400 hover:text-yellow-300 transition md:mx-0.5" onclick="oknoLogowania.showModal()">
+                        Zaloguj
+                    </button>
+                </li>
+                <li id="przyciskResetu" class="hidden">
+                    <button id="resetuj" class="btn btn-ghost rounded text-orange-400  hover:text-yellow-300 transition md:mx-0.5">
+                        Generuj nowy raport
+                    </button>
+                </li>
+                <li id="zapiszDoPDF" class="hidden">
+                    <button id="PDF" class="btn btn-ghost rounded text-orange-400  hover:text-yellow-300 transition md:mx-0.5" >
+                        Zapisz raport do PDF
+                    </button>
+                </li>
+                <li id="przyciskHistoria" class="hidden">
+                    <button type="submit" class="btn btn-ghost rounded text-orange-400  hover:text-yellow-300 transition md:mx-0.5">
+                        Historia
+                    </button>
+                </li>
+                <li id="przycickWyloguj" class="hidden">
+                    <button type="submit" class="btn btn-ghost rounded text-orange-400  hover:text-yellow-300 transition md:mx-0.5">
+                        Wyloguj
+                    </button>
+                </li>
+                <li id="nazwaUz" class=" hidden text-yellow-300 font-bold p-2 mx-2"></li>
+            </ul>
+
+       
+    </header>
+
+    <main class="px-2 py-2 flex-grow ">
+        <section  id="stronaStartowa" class="grid grid-cols-1 px-3 lg:px-15 md:grid-cols-2 gap-4 text-xs sm:text-sm md:text-base">
+            <section   class="rounded-2xl m-1 sm:m-2 lg:m-3 p-1 sm:p-2 md:p-4 lg:p-6 ">
+                <div class="skeleton bg-[rgb(255,115,0)] p-1.5 rounded-2xl ">
+                    <form id="my-form" class="dropzone"></form>
+                </div>
+                <div class=" py-3 rounded-2xl flex justify-end ">
+                    <button id="przeslijPliki" type="button" class="btn btn-ghost rounded text-sm lg:text-lg text-orange-500  hover:bg-black hover:text-yellow-400 transition px-2 ">Generuj raport</button>
+                </div>
+            
+            </section>
+            <section class="justify-center items-center rounded-2xl  bg-yellow-50 m-1 sm:m-2  lg:m-3 p-1 sm:p-2 md:p-4 lg:p-6" >
+                <p>
+                    <b> Konwerter raportów DMARC</b> jest narzędziem umożliwiającym konwersję jednego bądź wielu rapotrów DMARC w formacie xml na postać graficzną, tzw. raport 
+                    zbiorczy, ułatwiający odczyt danych zawartych w raportach. Konwerter obsługuje następujące typy plików:
+                    <ul class="list-disc px-5"> 
+                        <li>pojedyncze pliki XML</li>
+                        <li>pojedyncze pliki zip</li>
+                        <li>wiele plików zip / xml</li>
+                    </ul>
+                </p>
+                <div class="grid grid-cols-1  xl:grid-cols-2 py-2">
+                    <span><p>
+                        Wygenerowany <b>raport zbiorczy</b> zawiera:
+                        <ul class="list-disc px-5"> 
+                            <li>informacje o konfiguracji DMARC w DNS</li>
+                            <li>zagregowane dane z dostarczonych raporów DMARC</li>
+                            <li>możliwość sprawdzenia szczegółow każdego dostarczonego raportu DMARC</li>
+                            <li>możliwość zapisu raportu zbiorczego do pliku PDF</li>
+                        </ul>
+                    </p></span>
+                    <img src="./Pictures/RaportZbiorczy.png" class="mx-auto max-h-48 py-2"/>
+                </div>
+                
+                
+            </section>
+
+            <section class="justify-center items-center bg-yellow-50  rounded-2xl m-1 sm:m-2 lg:m-3 p-1 sm:p-2 md:p-4 lg:p-6">
+                <p><b>DMARC</b> (ang. Domain-based Message Authentication, Reporting, and Conformance) to protokół uwierzytelniania wiadomości wysyłanych 
+                    pocztą elektroniczną, DMARC zwiększa bezpieczenstko poczty oraz pomaga organizacją chronić reputację ich domeny zapobiegając m.in. atakom 
+                    typu spoofing oraz phishing. <a href="https://pomoc.az.pl/kategorie/co-to-jest-rekord-dmarc-jak-dziala-i-jak-go-dodac-w-panelu-klienta/?
+                    itc=4YCJTNVG-OKWEET-1PA7Q1Y&utm_source=google&utm_medium=cpc&utm_campaign=SGE-PL-MIX-MIXX-RLSA_PMX-----AZ&utm_term=&matchtype=&utm_conten
+                    t=Remarketing&priceType=netto&gclsrc=aw.ds&gad_source=1&gad_campaignid=17637623492&gclid=Cj0KCQjw0Y3HBhCxARIsAN7931XXbDoJqhVH7GE0M-9V-eUhf
+                    zDsCY8ENUribIHR46lvxfqFBVaa7EAaAlXvEALw_wcB" target="_blank" class=" text-[rgb(255,0,255)] hover:underline hover:text-cyan-400">Więcej informacji</a>
+                </p>
+                <br>
+                <p>
+                    <b>Raport DMARC</b> jest zbiorem danych generowanych przez protokół uwierzytelniania wiadomości e-mail. Służy do monitorowania wiadomości e-mail wysyłanych 
+                    z danej domeny, dostarczając informacji o źródłach wysyłania i wynikach uwierzytelniania SPF/DKIM. Raporty te pomagają w identyfikacji prób spoofingu 
+                    i poprawie dostarczalności wiadomości poczty elektronicznej.
+                    Raporty DMARC pokazują, czy wysyłane z danej domeny e-maile przechodzą autoryzację SPF i DKIM oraz czy są zgodne ze zdefiniowaną polityką DMARC.
+                    SPF sprawdza czy adres z którego został wysłany mail jest z zgodny z pulą adresów z danej domeny.
+                    DKIM sprawdza czy wiadomość nie została zmieniona (np. czy nie został dodany złośliwy link) i czy pochodzi z prawdziwej domeny.
+                    Jeśli mail przejdzie proces autoryzacji, wówczas zostaje normalnie dostarczony na pocztę odbiorcy.
+                    Natomiast jeśli mail nie przejdzie obydwu autoryzacji SPF i DKIM, wówczas zostaje odpowiednio potraktowany w zależności od ustawień polityki DMARC.
+                    Raporty DMARC wysyłane są przez serwery pocztowe odbiorców wiadomości e-mail (np. Gmail, Outlook), w formie pliku XML.
+                </p>
+            </section>
+
+            <section class="justify-center items-center bg-yellow-50  rounded-2xl m-1 sm:m-2 lg:m-3 p-1 sm:p-2 md:p-4 lg:p-6">
+                <p class="self-start font-semibold text-xl text-center w-full">Jak zacząć otrzymywać raporty DMARC?</p>
+                <ul class="steps steps-vertical ">
+                    <li class="step step-primary  !text-left w-full  my-2">
+                        Utworzenie nowej skrzynki elektronicznej (konto e-mail lub alias głównego konta), która będzie odbierać raporty. Dzięki temu zapobiega się zagubieniu
+                         plików XML w głównej skrzynce.
+                    </li>
+                    <li class="step step-primary !text-left w-full  my-2">
+                        <span>Konfiguracja DNS własnej domeny - dodanie rekordu DMARC z odpowiednią polityką. 
+                            <a href="https://powerdmarc.com/pl/how-to-setup-dmarc" target="_blank" class=" text-[rgb(255,0,255)] hover:underline hover:text-cyan-400">
+                                Więcej informacji
+                            </a>
+                        </span>
+                    </li>
+                    <li class="step step-primary !text-left w-full  my-2">
+                        Oczekiwanie na propagację i pierwsze raporty. Po publikacji rekordu należy odczekać 24–48 h na pełną propagację DNS. Następnie zaczną przychodzić 
+                        e‑maile z załącznikami XML od dostawców poczty (np. Google, Yahoo).
+                    </li>
+                    <li class="step step-secondary !text-left w-full  my-2">
+                        Analiza otrzymanych raportów - m.in. poprzez raport zbiorczy wygenerowany za pomocą Konwertera raportów DMARC
+                    </li>
+                </ul>
+            </section>
+        </section>
+        <section id="stronaRaportu" data-theme="lemonade" class=" hidden lg:w-[85%] xl:w-[70%] text-xs sm:text-sm md:text-base mx-auto p-4 flex-col gap-6">
+            <section id="sekcjaWydruku1">
+                <section id = "tytul" class="px-4"></section>
+                <section id="WykresySlupkowe" class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-[1000px] px-4 sm:px-2 py-4 mx-auto"><!--Zapytać czy problemem zmniejszania się wykresów bez ponownego zwiększania może być nadrzędne pole typu flex a nie grid-->
+                    <div class="w-full min-h-[300px]">
+                        <canvas id = "Wykres1" class="w-full"></canvas>
+                    </div>
+                    <div class="w-full min-h-[300px]">
+                        <canvas id = "Wykres5" class="w-full "></canvas>
+                    </div>
+                </section>
+                <section id="WykresyKolowe" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full">
+                    <div   class="w-full max-w-xs mx-auto">
+                        <canvas id = "Wykres2" class="w-full"></canvas>
+                    </div>
+                    <div class="w-full max-w-xs mx-auto">
+                        <canvas id = "Wykres3" class="w-full"></canvas>
+                    </div>
+                    <div class="w-full max-w-xs mx-auto">
+                        <canvas id = "Wykres4" class="w-full"></canvas>
+                    </div>
+                </section>
+                
+                <div id="tab1" class="flex flex-col lg:flex-row p-4"> 
+                    <section id = "MaleTabelki" class=" lg:w-42/100   overflow-auto "></section> 
+                    <section id = "Tabelka1" class=" lg:w-58/100  overflow-auto "></section>
+                </div>
+            </section>
+            <div id="tab2" class="flex flex-col lg:flex-row p-4">
+                <section id="ZastosowanaPolityka" class="lg:w-42/100 " ></section>
+                <section id = "ListaRaportow" class="lg:w-58/100  overflow-auto "></section>
+            </div>
+
+            <section id ="sekcjaSzczegolow" class="p-4"></section>
+
+        </section>
+        <div id="rozmycie" class="hidden fixed inset-0 backdrop-blur-3xl z-[10] pointer-events-none flex items-center justify-center">
+            <div>Proszę czekać...</div>
+        </div>
+    </main>
+
+
+    <dialog id="oknoRejestracji" class="modal">
+        <div class="modal-box w-90 xl:w-2xl h-[40%] content-center justify-items-center text-xs sm:text-sm md:text-base bg-yellow-50">
+            <form method="dialog">
+                <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+            </form>
+            <h3 class="text-xl font-bold">Rejestracja</h3><br/>
+            <form  name="formRejestracji" id="formRejestracji">
+                <div class="form-row">
+                    <label class="flex justify-self-end mx-2 my-2">
+                        Adres e-mail:  
+                        <input type="email" id="email" name="email" placeholder="" class="border-2 flex-1 border-orange-400 rounded ml-2" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label class="flex justify-self-end mx-2 my-2">
+                        Nazwa użytkownika:  
+                        <input type="text" id="username" name="username" class="border-2 flex-1 border-orange-400 rounded ml-2" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label class="flex justify-self-end mx-2 my-2">
+                        Hasło: 
+                        <input type="password" id="password" name="password" class="border-2 flex-1 border-orange-400 rounded ml-2" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label class="flex justify-self-end mx-2 my-2">
+                        Powtórz hasło: 
+                        <input type="password" id="password2" name="password2" class="border-2 flex-1 border-orange-400 rounded ml-2" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label label class="flex justify-self-end mx-2 my-2">
+                        <a href="REGULAMIN_Konwerter_DMARC_v0.1.pdf" download="REGULAMIN_Konwerter_DMARC_v0.1.pdf" class=" text-orange-400 hover:underline hover:text-red-600">
+                            Regulamin oraz polityka prywatności
+                        </a>
+                    </label>
+                    <label class="flex justify-self-end mx-2 my-2">   
+                        <input type="checkbox" id="Rodo" name="zgoda" required>
+                        Akceptuję regulamin oraz politykę prywatności<br/>
+                    </label>
+                </div>
+                <button class="btn btn-active border-0 bg-orange-400 flex hover:bg-black hover:text-orange-400 justify-self-end" type="submit">Utwórz konto</button>
+            </form>
+        </div>
+    </dialog>
+
+
+    <dialog id="oknoLogowania" class="modal">
+        <div class="modal-box w-90 xl:w-2xl h-[40%] content-center justify-items-center text-xs sm:text-sm md:text-base bg-yellow-50">
+            <form method="dialog">
+            <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+            </form>
+            <img src="./Pictures/IkonaLogowania.png" class="mx-auto max-h-25 py-2"/>
+            <h3 class="text-xl font-bold">Logowanie</h3><br>
+            <form  name="formLogowania" id="formLogowania">
+                <div class="form-row">
+                    <label class="flex justify-self-end mx-2 my-2">
+                        Nazwa użytkownika:  
+                        <input type="text" id="username2" name="username" class="border-2 flex-1 border-orange-400 rounded ml-2" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label class="flex justify-self-end mx-2 my-2">
+                        Hasło: 
+                        <input type="password" id="passwordLOG" name="passwordLOG" class="border-2 flex-1 border-orange-400 rounded ml-2" required>
+                    </label>
+                </div>
+                <button class="btn btn-active border-0 bg-orange-400 flex hover:bg-black hover:text-orange-400 justify-self-end" type="submit">Zaloguj</button>
+            </form>
+        </div>
+    </dialog>
+
+
+     <dialog id="oknoHistorii" class="modal">
+        <div class="modal-box w-90 xl:w-2xl h-[40%] justify-items-center text-xs sm:text-sm md:text-base bg-yellow-50">
+            <form method="dialog">
+                <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+            </form>
+            <img src="./Pictures/IkonaHistorii.png" class="mx-auto max-h-25 py-2"/>
+            <h3 class="text-xl font-bold">Historia generowania raportów</h3><br>
+            <div style="display:flex; gap:4rem;">
+                <span>Nazwa raportu</span>
+                <span>Data utworzenia</span>
+            </div>
+            <div id="listaRaportowHistoria">
+
+            </div>
+        </div>
+    </dialog>
+
+
+    <footer class="footer sm:footer-horizontal footer-center text-orange-400 items-center p-4">
+        <aside>
+            <p>Copyright © 2025 - All right reserved, author Dawid Moeck</p>
+        </aside>
+    </footer>
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
